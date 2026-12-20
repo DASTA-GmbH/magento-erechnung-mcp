@@ -1,0 +1,138 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.DASTA-GmbH/magento-erechnung-mcp",
+  "title": "Magento XRechnung",
+  "description": "XRechnung e-invoices (UBL/CII) from Magento 2 invoices and credit memos, checked with KoSIT.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/DASTA-GmbH/magento-erechnung-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://www.dasta-gmbh.de/",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/dasta-gmbh/magento-erechnung-mcp:0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "MAGENTO_BASE_URL",
+          "description": "Shop URL, e.g. https://shop.example.com",
+          "format": "string",
+          "isRequired": true
+        },
+        {
+          "name": "MAGENTO_TOKEN",
+          "description": "Access token of a Magento integration (read invoices, credit memos, orders)",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "MAGENTO_STORE_CODE",
+          "description": "Store code in the REST path",
+          "format": "string",
+          "default": "default"
+        },
+        {
+          "name": "SELLER_NAME",
+          "description": "Seller legal name",
+          "format": "string",
+          "isRequired": true
+        },
+        {
+          "name": "SELLER_STREET",
+          "description": "Seller street and number",
+          "format": "string",
+          "isRequired": true
+        },
+        {
+          "name": "SELLER_POSTCODE",
+          "description": "Seller postcode",
+          "format": "string",
+          "isRequired": true
+        },
+        {
+          "name": "SELLER_CITY",
+          "description": "Seller city",
+          "format": "string",
+          "isRequired": true
+        },
+        {
+          "name": "SELLER_COUNTRY",
+          "description": "Seller country (ISO 3166-1 alpha-2)",
+          "format": "string",
+          "default": "DE"
+        },
+        {
+          "name": "SELLER_EMAIL",
+          "description": "Seller e-mail, used as electronic address and contact",
+          "format": "string",
+          "isRequired": true
+        },
+        {
+          "name": "SELLER_CONTACT_NAME",
+          "description": "Seller contact person or department",
+          "format": "string",
+          "isRequired": true
+        },
+        {
+          "name": "SELLER_PHONE",
+          "description": "Seller contact phone",
+          "format": "string",
+          "isRequired": true
+        },
+        {
+          "name": "SELLER_VAT_ID",
+          "description": "Seller VAT ID (or set SELLER_TAX_NUMBER)",
+          "format": "string"
+        },
+        {
+          "name": "SELLER_TAX_NUMBER",
+          "description": "Seller tax number, if no VAT ID",
+          "format": "string"
+        },
+        {
+          "name": "SELLER_IBAN",
+          "description": "IBAN for invoices not yet paid (SEPA credit transfer)",
+          "format": "string"
+        },
+        {
+          "name": "SELLER_BIC",
+          "description": "BIC (optional)",
+          "format": "string"
+        },
+        {
+          "name": "SELLER_LEGAL_INFO",
+          "description": "Additional legal information, e.g. register court and managing directors",
+          "format": "string"
+        },
+        {
+          "name": "OUTPUT_DIR",
+          "description": "Folder for the XML files inside the container; mount a volume there",
+          "format": "string",
+          "default": "/out"
+        },
+        {
+          "name": "BUYER_REFERENCE_FIELD",
+          "description": "Order attribute holding the buyer reference / Leitweg-ID (default: order number)",
+          "format": "string"
+        },
+        {
+          "name": "PAYMENT_TERMS_DAYS",
+          "description": "Days until due for unpaid invoices",
+          "format": "string",
+          "default": "14"
+        },
+        {
+          "name": "MAGENTO_ALLOW_COMMENTS",
+          "description": "true enables the tool that adds internal comments in Magento",
+          "format": "string",
+          "default": "false"
+        }
+      ]
+    }
+  ]
+}
