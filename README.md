@@ -51,6 +51,22 @@ customer, is switched off by default. It does not send invoices and gives no tax
 Not yet supported: ZUGFeRD/Factur-X PDF, small business exemption (§ 19 UStG), domestic reverse charge
 (§ 13b UStG), VAT in EUR for foreign-currency invoices, sending via e-mail or Peppol.
 
+### Does a return identify a credit memo?
+
+1. Open case **E27-219** in [DASTA’s E-Invoice Benchmark](https://www.dasta-gmbh.de/en/insights/e-invoice-benchmark-2027/).
+   In `history.json`, add the movements for order line `20`. The two deliveries and the return
+   leave `15 + 16 − 8 = 23` seals. Find `TEST-ITEM-1-08` in `invoice.xml`. The supplier bills 31.
+   Flag eight units for review. The return alone gives you no credit memo number.
+2. Test an **unrelated** credit memo in this checkout. After `pip install -e '.[dev]'`, run the
+   following test with the in-memory shop. It needs no Magento credentials.
+
+```sh
+python -m pytest -q tests/test_service.py::test_credit_memo_references_invoice_and_splits_fee
+```
+
+The test checks that memo `000000201` has type `381`, references invoice `000000101`
+and totals €45.73 including VAT. Those identifiers belong only to the Magento fixture.
+
 ## Setup
 
 ### 1. Magento integration
@@ -154,6 +170,22 @@ Noch nicht enthalten: ZUGFeRD-PDF, Kleinunternehmerregelung, § 13b UStG im Inla
 Einrichtung und Variablen: siehe oben. Eingehende E-Rechnungen prüft
 [erechnung-mcp](https://github.com/DASTA-GmbH/erechnung-mcp). Einzelne Rechnungen lassen sich im
 [E-Rechnungs-Viewer](https://www.dasta-gmbh.de/wissen/e-rechnung-viewer/) im Browser ansehen.
+
+### Was belegt eine Retoure?
+
+1. Öffnen Sie Fall **E27-219** im [E-Rechnungs-Benchmark von DASTA](https://www.dasta-gmbh.de/wissen/e-rechnungs-benchmark-2027/).
+   Addieren Sie in `history.json` die Bewegungen zur Bestellposition `20`. Nach der Retoure bleiben
+   `15 + 16 − 8 = 23` Dichtringe. In `invoice.xml` sind für `TEST-ITEM-1-08` alle 31 berechnet.
+   Acht Stück sind zu klären. Aus der Rückgabe allein lässt sich keine Gutschriftnummer ableiten.
+2. Prüfen Sie im Projektverzeichnis nach `pip install -e '.[dev]'` eine **unabhängige** Gutschrift.
+   Der Test simuliert den Shop und benötigt keine Magento-Zugangsdaten.
+
+```sh
+python -m pytest -q tests/test_service.py::test_credit_memo_references_invoice_and_splits_fee
+```
+
+Der Test prüft Typ `381`, den Bezug der Gutschrift `000000201` auf Rechnung `000000101`
+und den Bruttobetrag von 45,73 Euro. Diese Belegnummern gehören nur zum Magento-Test.
 
 Sie möchten Rechnungsprozesse automatisieren? [DASTA GmbH – Prozessanalyse und Automatisierung](https://www.dasta-gmbh.de/automatisierung/) ·
 [KI im Großhandel und B2B-Vertrieb](https://www.dasta-gmbh.de/grosshandel-b2b-vertrieb/)
